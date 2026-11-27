@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URBAN STYLE | Tienda de ropa</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#111;color:white}
+header{background:#1c1c1c;text-align:center;padding:30px 15px;border-bottom:3px solid #e63946}
+header h1{color:#e63946;font-size:35px;letter-spacing:3px}
+header p{color:#ccc;margin-top:8px}
+nav{background:#222;padding:15px;display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#e63946}
+#btnCarrito{background:#e63946;color:white;border:0;padding:10px 18px;border-radius:6px;font-weight:bold}
+#contador{background:white;color:#e63946;padding:3px 7px;border-radius:50%}
+.presentacion{text-align:center;padding:90px 20px;background:linear-gradient(135deg,#292929,#111)}
+.presentacion h2{color:#e63946;font-size:35px;margin-bottom:15px}
+.presentacion p{color:#ccc;margin-bottom:25px}
+.boton-enlace{display:inline-block;background:#e63946;color:white;padding:12px 25px;text-decoration:none;border-radius:6px;font-weight:bold}
+main{width:90%;max-width:1200px;margin:50px auto}
+main h2{color:#e63946;text-align:center;margin-bottom:35px}
+.productos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.producto{background:#202020;border:1px solid #333;border-radius:12px;padding:20px;text-align:center;transition:.3s}
+.producto:hover{transform:translateY(-5px);border-color:#e63946}
+.imagen-producto{height:180px;background:#303030;border-radius:8px;display:flex;justify-content:center;align-items:center;font-size:85px;margin-bottom:20px}
+.producto h3{margin-bottom:12px;font-size:21px}
+.producto p{color:#bbb;margin-bottom:15px}
+.precio{color:#e63946;font-size:23px;font-weight:bold;margin-bottom:20px}
+button{cursor:pointer;font-family:inherit;transition:.3s}
+.btn-rojo{background:#e63946;color:white;border:0;padding:11px 15px;border-radius:6px;font-weight:bold;margin:4px}
+.btn-rojo:hover{background:#b92330}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;padding:15px;z-index:1000}
+.overlay.abierto{display:flex}
+.modal{background:#202020;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;padding:25px;border:1px solid #e63946;border-radius:12px;position:relative}
+.modal h3{color:#e63946;font-size:24px;margin-bottom:20px;text-align:center}
+.cerrar{position:absolute;top:10px;right:15px;background:none;color:white;border:0;font-size:28px}
+.dato{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #444}
+.dato span:first-child{color:#aaa}
+.dato span:last-child{font-weight:bold;text-align:right}
+.descripcion{color:#ccc;line-height:1.6;margin:20px 0}
+#carritoItems{margin-bottom:20px}
+.item-carrito{background:#292929;padding:15px;margin-bottom:12px;border-radius:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.item-carrito .nombre{font-weight:bold}
+.item-carrito .subtotal{color:#e63946;font-weight:bold}
+.item-carrito .detalle{color:#aaa;font-size:13px}
+.controles{display:flex;align-items:center;gap:8px}
+.controles button{background:#444;color:white;width:30px;height:30px;border:0;border-radius:5px;font-size:18px}
+.controles .quitar{background:#e63946}
+.carrito-vacio{text-align:center;color:#aaa;padding:25px;line-height:1.8}
+.total{display:flex;justify-content:space-between;font-size:22px;font-weight:bold;color:#e63946;padding:15px 0;border-top:2px solid #444}
+.campo{margin:15px 0}
+.campo input{width:100%;padding:12px;background:#111;color:white;border:1px solid #444;border-radius:6px;font-size:16px}
+.error{color:#ff5555;font-size:14px;margin-top:5px}
+.btn-whatsapp{width:100%;background:#25d366;margin:5px 0}
+.btn-whatsapp:hover{background:#1da851}
+#btnVaciar{width:100%;margin:5px 0}
+.btn-secundario{background:#444}
+.aviso{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:#e63946;color:white;padding:15px 25px;border-radius:8px;opacity:0;visibility:hidden;transition:.3s;z-index:2000;text-align:center}
+.aviso.visible{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.bump{animation:bump .3s ease}
+@keyframes bump{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+footer{background:#1c1c1c;color:#aaa;text-align:center;padding:30px;margin-top:50px;border-top:2px solid #e63946}
+footer h3{color:#e63946;margin-bottom:10px}
+@media(max-width:600px){
+header h1{font-size:27px}
+.presentacion{padding:60px 15px}
+.presentacion h2{font-size:27px}
+main{width:94%}
+.productos{grid-template-columns:1fr}
+.modal{padding:20px}
+.item-carrito{flex-direction:column;align-items:flex-start}
+.total{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>URBAN STYLE</h1>
+<p>Tu estilo, tu identidad.</p>
+</header>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#productos">Productos</a>
+<button type="button" id="btnCarrito">🛒 Carrito <span id="contador">0</span></button>
+</nav>
+
+<section class="presentacion" id="inicio">
+<h2>VESTITE CON TU ESTILO</h2>
+<p>Descubrí nuestra colección de ropa urbana y clásica.</p>
+<a href="#productos" class="boton-enlace">Ver productos</a>
+</section>
+
+<main id="productos">
+<h2>NUESTROS PRODUCTOS</h2>
+<div class="productos">
+
+<div class="producto">
+<div class="imagen-producto">👖</div>
+<h3>Pantalones Baggy</h3>
+<p>Jean ancho de estilo urbano.</p>
+<div class="precio">$25.000</div>
+<button type="button" class="btn-rojo" data-accion="info" data-id="pantalones">Ver información</button>
+<button type="button" class="btn-rojo" data-accion="comprar" data-id="pantalones">Comprar</button>
+</div>
+
+<div class="producto">
+<div class="imagen-producto">🩳</div>
+<h3>Bermudas Baggy</h3>
+<p>Bermudas de jean estilo urbano.</p>
+<div class="precio">$23.000</div>
+<button type="button" class="btn-rojo" data-accion="info" data-id="bermudas">Ver información</button>
+<button type="button" class="btn-rojo" data-accion="comprar" data-id="bermudas">Comprar</button>
+</div>
+
+<div class="producto">
+<div class="imagen-producto">👕</div>
+<h3>Remeras Chomba</h3>
+<p>Remeras de piqué estilo clásico.</p>
+<div class="precio">$15.000</div>
+<button type="button" class="btn-rojo" data-accion="info" data-id="remeras">Ver información</button>
+<button type="button" class="btn-rojo" data-accion="comprar" data-id="remeras">Comprar</button>
+</div>
+
+<div class="producto">
+<div class="imagen-producto">🧥</div>
+<h3>Buzos Oversize</h3>
+<p>Buzos de algodón estilo urbano.</p>
+<div class="precio">$40.000</div>
+<button type="button" class="btn-rojo" data-accion="info" data-id="buzos">Ver información</button>
+<button type="button" class="btn-rojo" data-accion="comprar" data-id="buzos">Comprar</button>
+</div>
+
+</div>
+</main>
+
+<div class="overlay" id="overlayInfo">
+<div class="modal">
+<button type="button" class="cerrar" data-cerrar="overlayInfo">&times;</button>
+<h3 id="infoTitulo"></h3>
+<div id="infoDatos"></div>
+<p class="descripcion" id="infoDescripcion"></p>
+<button type="button" class="btn-rojo" id="infoComprar">Comprar prenda</button>
+</div>
+</div>
+
+<div class="overlay" id="overlayCarrito">
+<div class="modal">
+<button type="button" class="cerrar" data-cerrar="overlayCarrito">&times;</button>
+<h3>Tu carrito de compras</h3>
+<div id="carritoItems"></div>
+<div id="carritoPie">
+<div class="total"><span>Total</span><span id="carritoTotal">$0</span></div>
+<div class="campo">
+<input type="text" id="nombreCliente" maxlength="60" placeholder="Tu nombre">
+<div class="error" id="errorNombre"></div>
+</div>
+<button type="button" class="btn-rojo btn-whatsapp" id="btnEnviar">Enviar pedido por WhatsApp</button>
+<button type="button" class="btn-rojo btn-secundario" id="btnVaciar">Vaciar carrito</button>
+</div>
+</div>
+</div>
+
+<div class="aviso" id="aviso"></div>
+
+<footer>
+<h3>URBAN STYLE</h3>
+<p>Tu estilo, tu identidad.</p>
+<p>© 2026 - Todos los derechos reservados.</p>
+</footer>
+
+<script>
+/* CONFIGURACIÓN */
+const WHATSAPP_NUMERO = "5493517555999";
+
+const ROPA = {
+pantalones:{nombre:"Pantalones Baggy",tipo:"Baggy",tela:"Jean",estilo:"Urbano",precio:25000,descripcion:"Pantalones anchos estilo baggy, urbano, nueva moda de jóvenes. Calidad de la mejor."},
+bermudas:{nombre:"Bermudas Baggy",tipo:"Baggy",tela:"Jean",estilo:"Urbano",precio:23000,descripcion:"Bermudas siguiendo la tendencia baggy, utilizando el estilo urbano."},
+remeras:{nombre:"Remeras Chomba",tipo:"Chomba",tela:"Piqué",estilo:"Clásico",precio:15000,descripcion:"Remeras tipo chomba de estilo clásico, ideales para combinar."},
+buzos:{nombre:"Buzos Oversize",tipo:"Oversize",tela:"Algodón",estilo:"Urbano",precio:40000,descripcion:"Buzos de estilo oversize, cómodos y modernos."}
+};
+
+/* ESTADO DEL CARRITO */
+const CLAVE_STORAGE = "carritoRopaUrbanStyle";
+let carrito = {};
+
+function cargarCarrito(){
+try{
+const guardado = JSON.parse(localStorage.getItem(CLAVE_STORAGE));
+if(guardado && typeof guardado === "object"){
+Object.keys(guardado).forEach(function(id){
+const cant = parseInt(guardado[id],10);
+if(ROPA[id] && cant > 0) carrito[id] = cant;
+});
+}
+}catch(e){}
+}
+
+function guardarCarrito(){
+try{
+localStorage.setItem(CLAVE_STORAGE,JSON.stringify(carrito));
+}catch(e){}
+}
+
+/* UTILIDADES */
+const $ = function(id){return document.getElementById(id);};
+
+function formatoPrecio(n){
+return "$"+n.toLocaleString("es-AR");
+}
+
+function escapeHtml(texto){
+return String(texto).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+let temporizadorAviso;
+
+function mostrarAviso(texto){
+const el=$("aviso");
+el.textContent=texto;
+el.classList.add("visible");
+clearTimeout(temporizadorAviso);
+temporizadorAviso=setTimeout(function(){
+el.classList.remove("visible");
+},2200);
+}
+
+function abrir(idOverlay){$(idOverlay).classList.add("abierto");}
+function cerrar(idOverlay){$(idOverlay).classList.remove("abierto");}
+
+/* CARRITO */
+function totalCantidad(){
+return Object.keys(carrito).reduce(function(acc,id){return acc+carrito[id];},0);
+}
+
+function totalPrecio(){
+return Object.keys(carrito).reduce(function(acc,id){return acc+carrito[id]*ROPA[id].precio;},0);
+}
+
+function agregarAlCarrito(id){
+if(!ROPA[id]) return;
+carrito[id]=(carrito[id]||0)+1;
+guardarCarrito();
+renderCarrito();
+mostrarAviso("✔ "+ROPA[id].nombre+" agregado al carrito");
+const btn=$("btnCarrito");
+btn.classList.remove("bump");
+void btn.offsetWidth;
+btn.classList.add("bump");
+}
+
+function cambiarCantidad(id,delta){
+if(!carrito[id]) return;
+carrito[id]+=delta;
+if(carrito[id]<=0) delete carrito[id];
+guardarCarrito();
+renderCarrito();
+}
+
+function quitarDelCarrito(id){
+delete carrito[id];
+guardarCarrito();
+renderCarrito();
+}
+
+function vaciarCarrito(){
+carrito={};
+guardarCarrito();
+renderCarrito();
+}
+
+function renderCarrito(){
+$("contador").textContent=totalCantidad();
+const ids=Object.keys(carrito);
+const contenedor=$("carritoItems");
+
+if(ids.length===0){
+contenedor.innerHTML='<div class="carrito-vacio">Tu carrito está vacío.<br>Agregá prendas con el botón "Comprar".</div>';
+$("carritoPie").style.display="none";
+return;
+}
+
+$("carritoPie").style.display="block";
+
+contenedor.innerHTML=ids.map(function(id){
+const p=ROPA[id];
+const cant=carrito[id];
+
+return '<div class="item-carrito">'+
+'<span class="nombre">'+escapeHtml(p.nombre)+'</span>'+
+'<span class="subtotal">'+formatoPrecio(cant*p.precio)+'</span>'+
+'<span class="detalle">'+formatoPrecio(p.precio)+' c/u</span>'+
+'<span class="controles">'+
+'<button type="button" data-cant="-1" data-id="'+id+'">−</button>'+
+'<span>'+cant+'</span>'+
+'<button type="button" data-cant="1" data-id="'+id+'">+</button>'+
+'<button type="button" class="quitar" data-quitar="'+id+'">✕</button>'+
+'</span></div>';
+}).join("");
+
+$("carritoTotal").textContent=formatoPrecio(totalPrecio());
+}
+
+/* MODAL INFORMACIÓN */
+let idInfoActual=null;
+
+function mostrarInfo(id){
+const p=ROPA[id];
+if(!p) return;
+
+idInfoActual=id;
+$("infoTitulo").textContent=p.nombre;
+
+$("infoDatos").innerHTML=
+'<div class="dato"><span>Tipo</span><span>'+escapeHtml(p.tipo)+'</span></div>'+
+'<div class="dato"><span>Tela</span><span>'+escapeHtml(p.tela)+'</span></div>'+
+'<div class="dato"><span>Estilo</span><span>'+escapeHtml(p.estilo)+'</span></div>'+
+'<div class="dato"><span>Precio</span><span>'+formatoPrecio(p.precio)+'</span></div>';
+
+$("infoDescripcion").textContent=p.descripcion;
+abrir("overlayInfo");
+}
+
+/* WHATSAPP */
+function armarMensaje(nombre){
+const lineas=["Hola! Quiero realizar el siguiente pedido:",""];
+
+Object.keys(carrito).forEach(function(id){
+const p=ROPA[id];
+const cant=carrito[id];
+lineas.push("• "+cant+" x "+p.nombre+" - "+formatoPrecio(cant*p.precio));
+});
+
+lineas.push("");
+lineas.push("Total: "+formatoPrecio(totalPrecio()));
+lineas.push("Nombre: "+nombre);
+
+return lineas.join("\n");
+}
+
+function enviarPorWhatsApp(){
+if(totalCantidad()===0){
+mostrarAviso("El carrito está vacío");
+return;
+}
+
+const nombre=$("nombreCliente").value.trim();
+
+if(!nombre){
+$("errorNombre").textContent="Ingresá tu nombre para continuar.";
+$("nombreCliente").focus();
+return;
+}
+
+$("errorNombre").textContent="";
+
+const url="https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent(armarMensaje(nombre));
+window.open(url,"_blank");
+}
+
+/* EVENTOS - CORREGIDOS */
+document.addEventListener("click",function(e){
+
+const boton=e.target.closest("button");
+if(!boton) return;
+
+if(boton.dataset.accion==="comprar"){
+agregarAlCarrito(boton.dataset.id);
+return;
+}
+
+if(boton.dataset.accion==="info"){
+mostrarInfo(boton.dataset.id);
+return;
+}
+
+if(boton.dataset.cant){
+cambiarCantidad(boton.dataset.id,parseInt(boton.dataset.cant,10));
+return;
+}
+
+if(boton.dataset.quitar){
+quitarDelCarrito(boton.dataset.quitar);
+return;
+}
+
+if(boton.dataset.cerrar){
+cerrar(boton.dataset.cerrar);
+return;
+}
+});
+
+$("btnCarrito").addEventListener("click",function(){
+renderCarrito();
+abrir("overlayCarrito");
+});
+
+$("infoComprar").addEventListener("click",function(){
+if(idInfoActual) agregarAlCarrito(idInfoActual);
+cerrar("overlayInfo");
+});
+
+$("btnEnviar").addEventListener("click",enviarPorWhatsApp);
+
+$("btnVaciar").addEventListener("click",function(){
+vaciarCarrito();
+mostrarAviso("Carrito vaciado");
+});
+
+$("nombreCliente").addEventListener("input",function(){
+$("errorNombre").textContent="";
+});
+
+document.addEventListener("click",function(e){
+if(e.target.classList.contains("overlay")){
+e.target.classList.remove("abierto");
+}
+});
+
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape"){
+cerrar("overlayInfo");
+cerrar("overlayCarrito");
+}
+});
+
+/* INICIO */
+cargarCarrito();
+renderCarrito();
+</script>
+
+</body>
+</html>
